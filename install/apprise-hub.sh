@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #  🔔 Apprise Hub – One-Click-Installer (Proxmox VE)
-#  https://github.com/HatchetMan111/Apprise-Proxmox
+#  https://github.com/HatchetMan111/AppRiseNotificationServer
 #
 #  Erstellt einen unprivilegierten LXC-Container und installiert darin
 #  Apprise Hub – eine lokale Weboberfläche + REST-API rund um die
@@ -17,7 +17,7 @@
 #    - Daten (Dienste, Verlauf) in SQLite unter /var/lib/apprise-hub
 #
 #  Installation (auf dem Proxmox-Host als root):
-#    bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)"
+#    bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)"
 #
 #  Mit Optionen (direkt hinter dem schließenden Anführungszeichen):
 #    ... " --id 210 --port 8789 --memory 1024 --ip 192.168.1.50/24 --gateway 192.168.1.1
@@ -40,7 +40,7 @@ HEALTH_PATH="/health"
 APP_PORT="${PORT:-8789}"
 PORT_SET="false"
 UPSTREAM_OWNER="HatchetMan111"
-UPSTREAM_REPO="Apprise-Proxmox"
+UPSTREAM_REPO="AppRiseNotificationServer"
 UPSTREAM_BRANCH="main"
 UPSTREAM_TARBALL_URL="https://codeload.github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/tar.gz/refs/heads/${UPSTREAM_BRANCH}"
 APPRISE_OWNER="caronc"
@@ -50,7 +50,7 @@ APP_VERSION="${VERSION:-}"         # optionaler Pin, z. B. 2.4.0 oder v2.4.0
 NODE_MIN_MAJOR=18
 
 # shellcheck disable=SC2016  # Absicht: Literal für Ausgabe/Hinweise
-ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)"'
+ONE_LINER='bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)"'
 
 # Container-Defaults: leichtgewichtig – Python-Backend + einmaliger Vite-Build
 CT_ID="${CTID:-}"

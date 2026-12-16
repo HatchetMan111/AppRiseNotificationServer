@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  🧪 Apprise-Proxmox – Mock-Harness
+#  🧪 AppRiseNotificationServer – Mock-Harness
 #  Testet install/apprise-hub.sh End-to-End gegen eine gemockte Proxmox-Umgebung:
 #   - `unshare -rm` mappt den Harness-User auf root (EUID-Prüfung des Scripts)
 #   - pct/qm/pveam/pvesm/pvesh/curl/sleep als Mocks (Fakebin), echte Binaries
@@ -487,7 +487,7 @@ assert_fcontains "$STATE/pushed/setup-inner.sh" "APPRISE_HUB_PORT=\${PORT}"
 assert_fcontains "$STATE/pushed/setup-inner.sh" "systemctl restart apprise-hub"
 assert_fcontains "$STATE/pushed/setup-inner.sh" "curl -fsS -o /dev/null --max-time 2 \"http://127.0.0.1:\${PORT}/health\""
 assert_calls 1 "pct exec 200 -- env PORT=8789"
-assert_calls 1 "UPSTREAM_TARBALL_URL=https://codeload.github.com/HatchetMan111/Apprise-Proxmox/tar.gz/refs/heads/main"
+assert_calls 1 "UPSTREAM_TARBALL_URL=https://codeload.github.com/HatchetMan111/AppRiseNotificationServer/tar.gz/refs/heads/main"
 assert_calls 1 "APP_VERSION="
 assert_calls 1 "NODE_MIN_MAJOR=18"
 assert_out "DNS im Container funktioniert"

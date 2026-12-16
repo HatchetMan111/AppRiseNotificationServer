@@ -1,6 +1,6 @@
 [Unit]
 Description=Apprise Hub – lokale Benachrichtigungs-Weboberfläche (Apprise)
-Documentation=https://github.com/HatchetMan111/Apprise-Proxmox
+Documentation=https://github.com/HatchetMan111/AppRiseNotificationServer
 After=network-online.target
 Wants=network-online.target
 

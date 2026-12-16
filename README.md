@@ -20,7 +20,7 @@ Verlauf in SQLite im Container, Reboot-sicher per systemd.
 ## Installieren (Einzeiler auf dem Proxmox-Host als root)
 
 ```bash
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)"
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)"
 ```
 
 **Was das Script tut:** Es lädt das Debian-Template (12 bevorzugt, sonst 13),
@@ -51,7 +51,7 @@ Am Ende steht z. B.:
 ## Optionen (hinter dem schließenden Anführungszeichen anhängen)
 
 ```bash
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)" --id 210 --port 8789 --memory 1024
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)" --id 210 --port 8789 --memory 1024
 ```
 
 | Option | Default | Bedeutung |
@@ -173,13 +173,13 @@ ausgelegt; im Leerlauf liegt der RAM-Bedarf bei ca. 60–100 MB.
 
 ```bash
 # Update (neuester Stand aus main, Daten unter /var/lib/apprise-hub bleiben)
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)" --update
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)" --update
 
 # Status (CT, Service, Apprise-Version, Web-UI)
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)" --status
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)" --status
 
 # Deinstall (stoppt + löscht CT inkl. Daten)
-bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/Apprise-Proxmox/main/install/apprise-hub.sh)" --uninstall
+bash -c "$(wget -qLO - https://raw.githubusercontent.com/HatchetMan111/AppRiseNotificationServer/main/install/apprise-hub.sh)" --uninstall
 
 # Manuell
 pct stop 210 && pct destroy 210 --purge
