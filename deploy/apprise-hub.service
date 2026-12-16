@@ -1,0 +1,26 @@
+[Unit]
+Description=Apprise Hub – lokale Benachrichtigungs-Weboberfläche (Apprise)
+Documentation=https://github.com/HatchetMan111/Apprise-Proxmox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=apprise
+Group=apprise
+WorkingDirectory=/opt/apprise-hub/app/backend
+EnvironmentFile=/opt/apprise-hub/.env.runtime
+Environment=HOME=/var/lib/apprise-hub
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/apprise-hub/.venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port ${APPRISE_HUB_PORT}
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

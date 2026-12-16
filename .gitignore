@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+app/frontend/node_modules/
+
+# Build-Ausgaben (werden im Container gebaut)
+app/frontend/dist/
+app/backend/static/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs / Temp
+*.log
+.DS_Store
