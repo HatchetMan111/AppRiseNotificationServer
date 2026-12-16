@@ -754,7 +754,8 @@ if [[ -z "$APPRISE_VER" ]]; then
 fi
 echo "$APPRISE_VER" > /opt/apprise-hub/.apprise-version
 ln -sf /opt/apprise-hub/.venv/bin/apprise /usr/local/bin/apprise
-echo "    Apprise ${APPRISE_VER} installiert (CLI: /usr/local/bin/apprise)"
+ln -sf /opt/apprise-hub/.venv/bin/apprise /usr/bin/apprise
+echo "    Apprise ${APPRISE_VER} installiert (CLI: /usr/bin/apprise)"
 
 echo ">>> Frontend bauen (npm ci + vite build) ..."
 cd /opt/apprise-hub/app/frontend

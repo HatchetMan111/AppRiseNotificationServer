@@ -90,7 +90,7 @@ CT-ID, CPU, RAM, Disk, unprivileged, statischer IP, Gateway und Root-Passwort
 - **Frontend:** React + Vite (`app/frontend/`), beim Install einmalig im CT
   gebaut (`npm ci && npm run build` → `app/backend/static/`). Kein Vite-Dev-Server
   als Dienst.
-- **CLI:** `/usr/local/bin/apprise` → `.venv/bin/apprise` (für Skripte im CT).
+- **CLI:** `apprise` → `/usr/local/bin/apprise` und `/usr/bin/apprise` (beide → `.venv/bin/apprise`; funktioniert auch in `pct exec` mit minimalem PATH).
 - **systemd:** `apprise-hub.service` (`User=apprise`, `Restart=always`,
   `After=network-online.target`, `EnvironmentFile=/opt/apprise-hub/.env.runtime`,
   `ProtectSystem=full`, `PrivateTmp=true`, `NoNewPrivileges=true`).
